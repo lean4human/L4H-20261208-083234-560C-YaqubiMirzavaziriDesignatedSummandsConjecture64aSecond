@@ -24,6 +24,30 @@
           "value": "在 3n+2 的子进程 12n+11 上，该同余将标记分拆三元组计数的保证整除性从 9 提高到 81。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural n includes zero, giving total size 11. The size assignment permits zero for any component. An empty component is the unique partition with an empty family of marks.",
+        "correspondence": {
+          "conclusion": "The coefficient or count at 12n+11 is divisible by 3⁴ for every n ≥ 0.",
+          "correspondence": "The sigma type chooses the unmarked partition and the product of finite choices for each positive part size. The size antidiagonal fixes the sum of the three component sizes. Nat.card evaluates the finite type. The independently compiled marked_count_coeff correspondence identifies this count with [q^m](f₆/(f₁f₂f₃))³.",
+          "definitions": "A marked partition is a partition into positive parts with one chosen row per block of equal length. A₃(m) counts ordered triples with total size m.",
+          "hypotheses": "Every integer n ≥ 0 is indexed once by ℕ. The tuple length k is fixed to three in the proposition.",
+          "reviewer": "site-review-Rij166TRI6mtiUWP1wafoB8NJrljMZW94O7C1WzZKDg",
+          "scope": "The second congruence of Conjecture 6.4(a) is the full scope of this entry. The first congruence at 12n+7 has its own entry.",
+          "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2, §6 Conjecture 6.4(a), second congruence, printed p. 19. §2 Definition 2.1 and the preceding marked-row definition, printed p. 2."
+        },
+        "dependencies": "Target.lean imports only the two pinned Mathlib modules. The correspondence check recompiles the fixed upstream DesignatedSummands module. Xiao’s finite check has bound 607/12. The finite-to-infinite argument and its computations still need a Lean proof for this target.",
+        "domains": "Natural numbers index component sizes, counts and the progression parameter. The components are ordered by Finset.range 3.",
+        "evidence": {
+          "audit_sha256": "f6ef1d663980890440ec947ef92de35d7d63775bfe1790d3b2c0aed3a7b3327c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7f23590433502b2e34956c9b141658a2a73dae3948eab62f928980d224196d11"
+        },
+        "nonvacuity": "Each size 12n+11 admits a triple with one single-part component and two empty components. At n=0 independent arithmetic gives A₃(11)=24624.",
+        "preparer": "site-publication-0833d3c02bb0239f630e932146ec36b378408b37",
+        "reviewer": "site-review-Rij166TRI6mtiUWP1wafoB8NJrljMZW94O7C1WzZKDg",
+        "source_sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a",
+        "target_digest": "36e89cecf3964e4dc7ef6f7c50f47e09a06073d745e37d37bcde14c17b437832"
+      },
       "source": {
         "authors": [
           "Daniel Yaqubi",
@@ -35,7 +59,7 @@
         "revision": "0833d3c02bb0239f630e932146ec36b378408b37",
         "sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "36e89cecf3964e4dc7ef6f7c50f47e09a06073d745e37d37bcde14c17b437832"
     }
   }
