@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An empty partition has no part sizes and its empty product contributes one marking.",
+      "clause": "marked-positive-parts",
+      "conclusion": "An equal-size block of multiplicity r gives r possible marks, exactly as the paper specifies.",
+      "definitions": "Mathlib m.Partition provides positive parts summing to m. The distinct sizes are p.parts.toFinset. Fin (p.parts.count i.1) indexes the occurrences of size i.",
+      "dependencies": "Mathlib Nat.Partition, multiset multiplicity, and Fin.",
+      "hypotheses": "Every size in the domain occurs with positive multiplicity.",
+      "nonvacuity": "A partition with one positive part has one marking. An all-equal block of length two has two choices.",
+      "quantifiers": "For each component size and each unmarked partition, independently choose one occurrence per distinct size.",
+      "scope_and_credit": "This is the designated part definition in §2 of Yaqubi and Mirzavaziri.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero sizes are allowed, and the marking choices of an empty component are uniquely determined.",
+      "clause": "ordered-triples-of-fixed-total-size",
+      "conclusion": "The resulting finite type enumerates ordered marked triples of total size m.",
+      "definitions": "The antidiagonal restricts the support to the range of k and the sum of its entries to m. The dependent product supplies a partition with the corresponding size for each index.",
+      "dependencies": "Mathlib Finset.range and finsuppAntidiag, dependent products, and the marked partition definition.",
+      "hypotheses": "The target specializes to k=3 and accepts every admissible size assignment.",
+      "nonvacuity": "For every positive m the assignment (m,0,0) admits a tuple with the one-part partition of size m.",
+      "quantifiers": "Each of the three ordered components is indexed independently and their sizes sum to m.",
+      "scope_and_credit": "The ordering agrees with the abstract and the tuple convention preceding Definition 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At total size zero every component is empty and the product series has constant coefficient one.",
+      "clause": "natural-count-and-generating-function",
+      "conclusion": "The natural count coerced to ℤ equals the coefficient of F³ where F=f₆/(f₁f₂f₃).",
+      "definitions": "The frozen Nat.card agrees with Fintype.card of the upstream MarkedTuple by the definitional correspondence and its finite instance.",
+      "dependencies": "DesignatedSummands.marked_count_coeff at the pinned TrureTuring revision supplies the integral coefficient identity. The compilation uses pinned Mathlib.",
+      "hypotheses": "The mark-type instances are finite for every size, including zero.",
+      "nonvacuity": "Independent marked-part and eta-product expansions agree through degree 611, with the first targeted coefficient 24624.",
+      "quantifiers": "The count is defined for every natural total size m and used at k=3.",
+      "scope_and_credit": "Definition 2.1 gives the generating function. The fixed TrureTuring theorem provides the formal count-to-coefficient identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first progression term uses n=0 and gives 11.",
+      "clause": "all-n-second-progression",
+      "conclusion": "The count is zero modulo 3⁴, equivalently divisible by 81.",
+      "definitions": "The target evaluates the frozen marked-triple count at 12n+11 and uses natural-number divisibility.",
+      "dependencies": "The frozen target depends on the Mathlib definitions and natural divisibility. Hao Xiao uses the Radu–Sellers finite criterion at level 12 for the written proof.",
+      "hypotheses": "There are no additional restrictions on n. The target fixes k=3.",
+      "nonvacuity": "Independent computation gives A₃(11)=24624 and confirms the first 51 coefficients are divisible by 81.",
+      "quantifiers": "Every n in ℕ corresponds to an integer n ≥ 0 in the second progression.",
+      "scope_and_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in arXiv:2611.05623v1 (2026). Their v2 Remark 6.6 credits Hao Xiao, whose Theorem 1(2) (DOI 10.5281/zenodo.24621558) proves both progressions by Radu’s criterion. TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 supplies the count-to-coefficient identity.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7f23590433502b2e34956c9b141658a2a73dae3948eab62f928980d224196d11",
+  "repository": "lean4human/L4H-20261208-083234-560C-YaqubiMirzavaziriDesignatedSummandsConjecture64aSecond",
+  "reviewer_operation": "site-review-Rij166TRI6mtiUWP1wafoB8NJrljMZW94O7C1WzZKDg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The four clauses account for all mathematical content of the selected second congruence and the frozen manuscript: positive parts with a choice of actual marked occurrence, ordered triples with fixed total size, the finite count and its generating-function identification, and the all-n divisibility by 81 along 12n+11. The paper gives the same congruence in v1 and v2. The English and Chinese statements specify the same scope.",
+  "source_digest": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a",
+  "target_id": "proposition"
+}
