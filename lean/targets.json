@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-083234-560C-YaqubiMirzavaziriDesignatedSummandsConjecture64aSecond",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A_3(m)$ be the number of ordered triples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^4\\mid A_3(12n+11).\n$$",
+          "title": "Yaqubi–Mirzavaziri Conjecture 6.4(a), second congruence for triples of partitions with designated summands",
+          "value": "On the subprogression 12n+11 of 3n+2, the congruence raises the guaranteed divisibility of the marked-triple count from 9 to 81."
+        },
+        "zh": {
+          "statement": "令 $A_3(m)$ 为总大小为 $m$ 的有序标记分拆三元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^4\\mid A_3(12n+11).\n$$",
+          "title": "Yaqubi–Mirzavaziri 猜想 6.4(a) 第二条：标记分拆三元组的整除性",
+          "value": "在 3n+2 的子进程 12n+11 上，该同余将标记分拆三元组计数的保证整除性从 9 提高到 81。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Daniel Yaqubi",
+          "Madjid Mirzavaziri"
+        ],
+        "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(a), second congruence, p. 19. Definition 2.1, §2, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in Conjecture 6.4(a). Their Theorem 3.3 gives divisibility by 9 on 3n+2 for k=3. Their Remark 6.6 credits Hao Xiao with proving Conjectures 6.3 and 6.4 using Radu’s algorithm. Hao Xiao proves both progressions of 6.4(a) for every n ≥ 0 in Theorem 1(2) of his note (DOI 10.5281/zenodo.24621558). Section 3 and Table 1 use level 12 and reduce the 12n+11 progression to the checks at 0 ≤ n ≤ 50 under Lemma 3.",
+        "revision": "0833d3c02bb0239f630e932146ec36b378408b37",
+        "sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a"
+      },
+      "state": "preparing",
+      "target_digest": "36e89cecf3964e4dc7ef6f7c50f47e09a06073d745e37d37bcde14c17b437832"
+    }
+  }
 }
