@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each component is a partition into positive parts and may be empty. Exactly one occurrence of each part size present in a component is designated. Distinct choices in an equal-size block give distinct marked partitions.",
+      "id": "marked-positive-parts",
+      "lean_fragment": "Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A_3(m)$ be the number of ordered triples of partitions with designated summands of total size $m$.",
+      "id": "ordered-triples-of-fixed-total-size",
+      "lean_fragment": "Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64aSecond.MarkedPartition (sizes.1 i.1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, $A_3(m)=[q^m](f_6/(f_1f_2f_3))^3$ with $f_d=\\prod_{j\\ge 1}(1-q^{dj})$.",
+      "id": "natural-count-and-generating-function",
+      "lean_fragment": "Nat.card (YaqubiMirzavaziri64aSecond.MarkedTuple k m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3^4\\mid A_3(12n+11).",
+      "id": "all-n-second-progression",
+      "lean_fragment": "∀ n : ℕ, 3 ^ 4 ∣ YaqubiMirzavaziri64aSecond.A 3 (12 * n + 11)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0833d3c02bb0239f630e932146ec36b378408b37",
+  "reading": {
+    "en": {
+      "contribution": "The congruence asserts divisibility by 81 for every total size 12n+11, starting at size 11.",
+      "credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in arXiv:2611.05623v1 (2026). Their v2 Remark 6.6 credits Hao Xiao, whose Theorem 1(2) (DOI 10.5281/zenodo.24621558) proves both progressions by Radu’s criterion. TrureTuring commit 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 supplies the count-to-coefficient identity.",
+      "motivation": "Theorem 3.3 gives divisibility by nine throughout the progression 3n+2 for triples. The conjecture asks for the stronger modulus on the subprogression 12n+11.",
+      "statement": "Let $A_3(m)$ be the number of ordered triples of partitions with designated summands of total size $m$. Prove that for every integer $n\\ge 0$,\n\n$$\n3^4\\mid A_3(12n+11).\n$$",
+      "title": "Yaqubi–Mirzavaziri Conjecture 6.4(a), second congruence for triples of partitions with designated summands"
+    },
+    "zh": {
+      "contribution": "同余断言总大小为 12n+11 的标记分拆三元组计数均能被 81 整除，首项的总大小为 11。",
+      "credit": "Daniel Yaqubi 和 Madjid Mirzavaziri 于 2026 年在 arXiv:2611.05623v1 提出该同余。v2 注 6.6 将后续证明归功于 Hao Xiao，其定理 1(2) 用 Radu 判据证明了两条进程。TrureTuring 固定提交 83f09341cbb0bcc9a12ebf34cc5329ef751faf20 提供计数与系数的等式。",
+      "motivation": "定理 3.3 给出标记分拆三元组在整个 3n+2 进程上的模 9 整除性。原猜想考察子进程 12n+11 上的更高三幂。",
+      "statement": "令 $A_3(m)$ 为总大小为 $m$ 的有序标记分拆三元组的个数。证明对每个整数 $n\\ge 0$，\n\n$$\n3^4\\mid A_3(12n+11).\n$$",
+      "title": "Yaqubi–Mirzavaziri 猜想 6.4(a) 第二条：标记分拆三元组的整除性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-083234-560C-YaqubiMirzavaziriDesignatedSummandsConjecture64aSecond",
+  "review_scope": {
+    "boundary_cases": "Natural n includes zero, giving total size 11. The size assignment permits zero for any component. An empty component is the unique partition with an empty family of marks.",
+    "correspondence": {
+      "conclusion": "The coefficient or count at 12n+11 is divisible by 3⁴ for every n ≥ 0.",
+      "correspondence": "The sigma type chooses the unmarked partition and the product of finite choices for each positive part size. The size antidiagonal fixes the sum of the three component sizes. Nat.card evaluates the finite type. The independently compiled marked_count_coeff correspondence identifies this count with [q^m](f₆/(f₁f₂f₃))³.",
+      "definitions": "A marked partition is a partition into positive parts with one chosen row per block of equal length. A₃(m) counts ordered triples with total size m.",
+      "hypotheses": "Every integer n ≥ 0 is indexed once by ℕ. The tuple length k is fixed to three in the proposition.",
+      "reviewer": "site-review-Rij166TRI6mtiUWP1wafoB8NJrljMZW94O7C1WzZKDg",
+      "scope": "The second congruence of Conjecture 6.4(a) is the full scope of this entry. The first congruence at 12n+7 has its own entry.",
+      "source_statement": "Daniel Yaqubi and Madjid Mirzavaziri, arXiv:2611.05623v2, §6 Conjecture 6.4(a), second congruence, printed p. 19. §2 Definition 2.1 and the preceding marked-row definition, printed p. 2."
+    },
+    "dependencies": "Target.lean imports only the two pinned Mathlib modules. The correspondence check recompiles the fixed upstream DesignatedSummands module. Xiao’s finite check has bound 607/12. The finite-to-infinite argument and its computations still need a Lean proof for this target.",
+    "domains": "Natural numbers index component sizes, counts and the progression parameter. The components are ordered by Finset.range 3.",
+    "nonvacuity": "Each size 12n+11 admits a triple with one single-part component and two empty components. At n=0 independent arithmetic gives A₃(11)=24624.",
+    "preparer": "site-publication-0833d3c02bb0239f630e932146ec36b378408b37",
+    "reviewer": "site-review-Rij166TRI6mtiUWP1wafoB8NJrljMZW94O7C1WzZKDg",
+    "source_sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a",
+    "target_digest": "36e89cecf3964e4dc7ef6f7c50f47e09a06073d745e37d37bcde14c17b437832"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Daniel Yaqubi",
+      "Madjid Mirzavaziri"
+    ],
+    "locator": "arXiv:2611.05623v2, §6, Conjecture 6.4(a), second congruence, p. 19. Definition 2.1, §2, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Daniel Yaqubi and Madjid Mirzavaziri posed the congruence in Conjecture 6.4(a). Their Theorem 3.3 gives divisibility by 9 on 3n+2 for k=3. Their Remark 6.6 credits Hao Xiao with proving Conjectures 6.3 and 6.4 using Radu’s algorithm. Hao Xiao proves both progressions of 6.4(a) for every n ≥ 0 in Theorem 1(2) of his note (DOI 10.5281/zenodo.24621558). Section 3 and Table 1 use level 12 and reduce the 12n+11 progression to the checks at 0 ≤ n ≤ 50 under Lemma 3.",
+    "revision": "0833d3c02bb0239f630e932146ec36b378408b37",
+    "sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a"
+  },
+  "source_digest": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a",
+  "sources": {
+    "README.md": {
+      "sha256": "3661797b81b5fe49548db79892729edeaff4e7b7fa239d89ca1408c7fe4bd80a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.GenFun\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/- The marked partition and tuple definitions follow TrureTuring (Apache-2.0),\n   D5/S3/Combinatorics/Partitions/DesignatedSummands.lean at\n   83f09341cbb0bcc9a12ebf34cc5329ef751faf20. -/\n\n/-- Choose one actual occurrence of each distinct part size. -/\ndef YaqubiMirzavaziri64aSecond.MarkedPartition (m : ℕ) :=\n  Σ p : m.Partition, (i : p.parts.toFinset) → Fin (p.parts.count i.1)\n\n/-- Ordered marked partitions of total size `m`, allowing empty components. -/\ndef YaqubiMirzavaziri64aSecond.MarkedTuple (k m : ℕ) :=\n  Σ sizes : (Finset.range k).finsuppAntidiag m,\n    (i : Finset.range k) → YaqubiMirzavaziri64aSecond.MarkedPartition (sizes.1 i.1)\n\n/-- The natural number `A_k(m)` of Definition 2.1. -/\nnoncomputable def YaqubiMirzavaziri64aSecond.A (k m : ℕ) : ℕ :=\n  Nat.card (YaqubiMirzavaziri64aSecond.MarkedTuple k m)\n\n/-- arXiv:2611.05623v2, Conjecture 6.4(a), the progression `12 * n + 11`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 3 ^ 4 ∣ YaqubiMirzavaziri64aSecond.A 3 (12 * n + 11)\n",
+    "state": "preparing",
+    "target_digest": "36e89cecf3964e4dc7ef6f7c50f47e09a06073d745e37d37bcde14c17b437832"
+  },
+  "target_id": "proposition"
+}
